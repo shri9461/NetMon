@@ -4,7 +4,7 @@ import { LucideIcon } from "lucide-react";
 interface StatCardProps {
   title: string;
   value: string | number;
-  icon: LucideIcon;
+  icon;
   trend?: string;
   trendUp?: boolean;
   className?: string;
@@ -15,13 +15,13 @@ interface StatCardProps {
 export function StatCard({ 
   title, 
   value, 
-  icon: Icon, 
+  icon, 
   trend, 
   trendUp, 
   className,
   iconColor = "text-primary",
   iconBg = "bg-primary/10"
-}: StatCardProps) {
+}) {
   return (
     <Card className={`border-none shadow-sm hover:shadow-md transition-shadow duration-200 ${className}`}>
       <CardContent className="p-6">

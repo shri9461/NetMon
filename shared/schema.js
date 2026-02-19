@@ -47,35 +47,3 @@ export const insertDeviceSchema = createInsertSchema(devices).omit({
   lastSeen: true,
   ownerId: true 
 });
-
-// === EXPLICIT API CONTRACT TYPES ===
-
-export type User = typeof users.$inferSelect;
-export type InsertUser = z.infer<typeof insertUserSchema>;
-
-export type Device = typeof devices.$inferSelect;
-export type InsertDevice = z.infer<typeof insertDeviceSchema>;
-
-// Request types
-export type CreateDeviceRequest = InsertDevice;
-export type UpdateDeviceRequest = Partial<InsertDevice>;
-
-// Response types
-export type DeviceResponse = Device;
-export type DevicesListResponse = Device[];
-
-// Auth types
-export type LoginRequest = InsertUser;
-export type RegisterRequest = InsertUser;
-export type AuthResponse = { user; message?: string };
-
-// Scan types
-export type ScanNetworkRequest = {
-  range?: string; // e.g., "192.168.1.1/24"
-};
-
-export type ScanStatusResponse = {
-  scanning: boolean;
-  progress: number;
-  currentIp?: string;
-};

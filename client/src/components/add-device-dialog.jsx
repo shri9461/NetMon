@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { insertDeviceSchema, type InsertDevice } from "@shared/schema";
+import { insertDeviceSchema,  } from "@shared/schema";
 import { useCreateDevice } from "@/hooks/use-devices";
 import { 
   Dialog, 
@@ -48,7 +48,7 @@ export function AddDeviceDialog() {
     },
   });
 
-  const onSubmit = (data: InsertDevice) => {
+  const onSubmit = (data) => {
     createDevice.mutate(data, {
       onSuccess: () => {
         setOpen(false);

@@ -22,16 +22,16 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 
-export function LayoutShell({ children }: { children: React.ReactNode }) {
+export function LayoutShell({ children }: { children.ReactNode }) {
   const [location] = useLocation();
   const { user, logoutMutation } = useAuth();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   const navigation = [
-    { name: "Dashboard", href: "/", icon: LayoutDashboard },
-    { name: "Devices", href: "/devices", icon: Server },
-    { name: "Analytics", href: "/analytics", icon: Activity },
-    { name: "Settings", href: "/settings", icon: Settings },
+    { name: "Dashboard", href: "/", icon },
+    { name: "Devices", href: "/devices", icon },
+    { name: "Analytics", href: "/analytics", icon },
+    { name: "Settings", href: "/settings", icon },
   ];
 
   const handleLogout = () => {

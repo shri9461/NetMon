@@ -3,7 +3,7 @@ import { useLocation } from "wouter";
 import { useAuth } from "@/hooks/use-auth";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { insertUserSchema, type InsertUser } from "@shared/schema";
+import { insertUserSchema,  } from "@shared/schema";
 import { 
   Card, 
   CardContent, 
@@ -45,8 +45,8 @@ export default function AuthPage() {
     defaultValues: { username: "", password: "" },
   });
 
-  const onLogin = (data: InsertUser) => loginMutation.mutate(data);
-  const onRegister = (data: InsertUser) => registerMutation.mutate(data);
+  const onLogin = (data) => loginMutation.mutate(data);
+  const onRegister = (data) => registerMutation.mutate(data);
 
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-slate-950 flex items-center justify-center p-4">

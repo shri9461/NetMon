@@ -1,8 +1,8 @@
 import { useAuth } from "@/hooks/use-auth";
 import { Loader2 } from "lucide-react";
-import { Redirect, Route, type RouteProps } from "wouter";
+import { Redirect, Route,  } from "wouter";
 
-export function ProtectedRoute({ component: Component, ...rest }: RouteProps) {
+export function ProtectedRoute({ component, ...rest }) {
   const { user, isLoading } = useAuth();
 
   if (isLoading) {

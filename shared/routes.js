@@ -1,6 +1,6 @@
 
 import { z } from 'zod';
-import { insertUserSchema, insertDeviceSchema, devices, users } from './schema';
+import { insertUserSchema, insertDeviceSchema, devices, users } from './schema.js';
 
 // ============================================
 // SHARED ERROR SCHEMAS
@@ -27,90 +27,90 @@ export const errorSchemas = {
 export const api = {
   auth: {
     register: {
-      method: 'POST' as const,
-      path: '/api/register' as const,
+      method: 'POST',
+      path: '/api/register',
       input: insertUserSchema,
       responses: {
-        201: z.custom<typeof users.$inferSelect>(), // Returns user without password ideally, but using schema type for now
+        201: z.any(),
         400: errorSchemas.validation,
-        409: z.object({ message: z.string() }), // Username exists
+        409: z.object({ message: z.string() }),
       },
     },
     login: {
-      method: 'POST' as const,
-      path: '/api/login' as const,
+      method: 'POST',
+      path: '/api/login',
       input: insertUserSchema,
       responses: {
-        200: z.custom<typeof users.$inferSelect>(),
+        200: z.any(),
         401: errorSchemas.unauthorized,
       },
     },
     logout: {
-      method: 'POST' as const,
-      path: '/api/logout' as const,
+      method: 'POST',
+      path: '/api/logout',
       responses: {
         200: z.void(),
       },
     },
-    me: { // Get current user
-      method: 'GET' as const,
-      path: '/api/user' as const,
+    me: {
+      method: 'GET',
+      path: '/api/user',
       responses: {
-        200: z.custom<typeof users.$inferSelect>(),
+        200: z.any(),
         401: errorSchemas.unauthorized,
       },
     }
   },
   devices: {
     list: {
-      method: 'GET' as const,
-      path: '/api/devices' as const,
+      method: 'GET',
+      path: '/api/devices',
       input: z.object({
         search: z.string().optional(),
         status: z.enum(['online', 'offline', 'warning']).optional(),
       }).optional(),
       responses: {
-        200: z.array(z.custom<typeof devices.$inferSelect>()),
+        200: z.array(z.any()),
       },
     },
     get: {
-      method: 'GET' as const,
-      path: '/api/devices/:id' as const,
+      method: 'GET',
+      path: '/api/devices/:id',
       responses: {
-        200: z.custom<typeof devices.$inferSelect>(),
+        200: z.any(),
         404: errorSchemas.notFound,
       },
     },
     create: {
-      method: 'POST' as const,
-      path: '/api/devices' as const,
+      method: 'POST',
+      path: '/api/devices',
       input: insertDeviceSchema,
       responses: {
-        201: z.custom<typeof devices.$inferSelect>(),
+        201: z.any(),
         400: errorSchemas.validation,
       },
     },
     update: {
-      method: 'PUT' as const,
-      path: '/api/devices/:id' as const,
+      method: 'PUT',
+      path: '/api/devices/:id',
       input: insertDeviceSchema.partial(),
       responses: {
-        200: z.custom<typeof devices.$inferSelect>(),
+        200: z.any(),
         400: errorSchemas.validation,
         404: errorSchemas.notFound,
       },
     },
     delete: {
-      method: 'DELETE' as const,
-      path: '/api/devices/:id' as const,
+      method: 'DELETE',
+      path: '/api/devices/:id',
       responses: {
         204: z.void(),
         404: errorSchemas.notFound,
       },
     },
     scan: {
-      method: 'POST' as const,
-      path: '/api/devices/scan' as const,
+      method: 'POST',
+      path: '/api/devices/scan',
       input: z.object({ range: z.string().optional() }),
       responses: {
         200: z.object({ message: z.string(), devicesFound: z.number() }),
@@ -119,8 +119,8 @@ export const api = {
   },
   stats: {
     get: {
-      method: 'GET' as const,
-      path: '/api/stats' as const,
+      method: 'GET',
+      path: '/api/stats',
       responses: {
         200: z.object({
           total: z.number(),
@@ -133,7 +133,7 @@ export const api = {
   },
 };
 
-export function buildUrl(path: string, params?<string, string | number>): string {
+export function buildUrl(path, params) {
   let url = path;
   if (params) {
     Object.entries(params).forEach(([key, value]) => {

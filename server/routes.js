@@ -1,34 +1,28 @@
 
-import type { Express } from "express";
-import { createServer, type Server } from "http";
-import { storage } from "./storage";
-import { api } from "@shared/routes";
+import { storage } from "./storage.js";
+import { api } from "../shared/routes.js";
 import { z } from "zod";
-import { insertUserSchema, insertDeviceSchema } from "@shared/schema";
+import { insertUserSchema, insertDeviceSchema } from "../shared/schema.js";
 import session from "express-session";
 import { scrypt, randomBytes, timingSafeEqual } from "crypto";
 import { promisify } from "util";
 
 const scryptAsync = promisify(scrypt);
 
-async function hashPassword(password: string) {
+async function hashPassword(password) {
   const salt = randomBytes(16).toString("hex");
-  const buf = (await scryptAsync(password, salt, 64)) ;
+  const buf = await scryptAsync(password, salt, 64);
   return `${buf.toString("hex")}.${salt}`;
 }
 
-async function comparePassword(stored: string, supplied: string) {
+async function comparePassword(stored, supplied) {
   const [hashed, salt] = stored.split(".");
   const hashedBuf = Buffer.from(hashed, "hex");
-  const suppliedBuf = (await scryptAsync(supplied, salt, 64)) ;
+  const suppliedBuf = await scryptAsync(supplied, salt, 64);
   return timingSafeEqual(hashedBuf, suppliedBuf);
 }
 
-export async function registerRoutes(
-  httpServer,
-  app
-)<Server> {
-  // Session setup
+export async function registerRoutes(httpServer, app) {
   app.use(
     session({
       secret: process.env.SESSION_SECRET || "secret",
@@ -40,15 +34,13 @@ export async function registerRoutes(
     })
   );
 
-  // Authentication Middleware
-  const requireAuth = (req: any, res: any, next: any) => {
+  const requireAuth = (req, res, next) => {
     if (!req.session.userId) {
       return res.status(401).json({ message: "Unauthorized" });
     }
     next();
   };
 
-  // Auth Routes
   app.post(api.auth.register.path, async (req, res) => {
     try {
       const { username, password } = insertUserSchema.parse(req.body);
@@ -103,10 +95,8 @@ export async function registerRoutes(
     res.json(user);
   });
 
-  // Device Routes
   app.get(api.devices.list.path, requireAuth, async (req, res) => {
-    const search = req.query.search as string | undefined;
-    const status = req.query.status as string | undefined;
+    const { search, status } = req.query;
     const devices = await storage.getDevices(search, status);
     res.json(devices);
   });
@@ -151,9 +141,7 @@ export async function registerRoutes(
     res.status(204).send();
   });
 
-  // Mock Network Scan
   app.post(api.devices.scan.path, requireAuth, async (req, res) => {
-    // Simulate finding devices
     const mockDevices = [
       { name: "Router Gateway", ip: "192.168.1.1", mac: "00:11:22:33:44:55", type: "Router", status: "online", responseTime: 2, uptime: "30d" },
       { name: "Office Printer", ip: "192.168.1.105", mac: "AA:BB:CC:DD:EE:FF", type: "Printer", status: "online", responseTime: 15, uptime: "2d" },
@@ -161,11 +149,8 @@ export async function registerRoutes(
       { name: "Backup Server", ip: "192.168.1.200", mac: "DE:AD:BE:EF:CA:FE", type: "Server", status: "warning", responseTime: 500, uptime: "150d" },
     ];
 
-    // Add mock devices to DB if they don't exist (by IP)
-    // For simplicity, we just add them. In real app, check existence.
     let count = 0;
     for (const d of mockDevices) {
-      // Check if IP exists
       const existing = await storage.getDevices(d.ip);
       if (existing.length === 0) {
         await storage.createDevice(d);
@@ -181,15 +166,14 @@ export async function registerRoutes(
     res.json(stats);
   });
 
-  // Seed initial data if empty
   await seedDatabase();
 
   return httpServer;
 }
 
 async function seedDatabase() {
-  const devices = await storage.getDevices();
-  if (devices.length === 0) {
+  const devicesList = await storage.getDevices();
+  if (devicesList.length === 0) {
     console.log("Seeding database with initial devices...");
     await storage.createDevice({
       name: "Main Firewall",
