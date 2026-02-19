@@ -13,21 +13,21 @@ const scryptAsync = promisify(scrypt);
 
 async function hashPassword(password: string) {
   const salt = randomBytes(16).toString("hex");
-  const buf = (await scryptAsync(password, salt, 64)) as Buffer;
+  const buf = (await scryptAsync(password, salt, 64)) ;
   return `${buf.toString("hex")}.${salt}`;
 }
 
 async function comparePassword(stored: string, supplied: string) {
   const [hashed, salt] = stored.split(".");
   const hashedBuf = Buffer.from(hashed, "hex");
-  const suppliedBuf = (await scryptAsync(supplied, salt, 64)) as Buffer;
+  const suppliedBuf = (await scryptAsync(supplied, salt, 64)) ;
   return timingSafeEqual(hashedBuf, suppliedBuf);
 }
 
 export async function registerRoutes(
-  httpServer: Server,
-  app: Express
-): Promise<Server> {
+  httpServer,
+  app
+)<Server> {
   // Session setup
   app.use(
     session({

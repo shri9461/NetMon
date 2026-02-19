@@ -67,7 +67,7 @@ export type DevicesListResponse = Device[];
 // Auth types
 export type LoginRequest = InsertUser;
 export type RegisterRequest = InsertUser;
-export type AuthResponse = { user: User; message?: string };
+export type AuthResponse = { user; message?: string };
 
 // Scan types
 export type ScanNetworkRequest = {

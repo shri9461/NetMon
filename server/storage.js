@@ -5,38 +5,38 @@ import { eq, ilike, or } from "drizzle-orm";
 
 export interface IStorage {
   // User operations
-  getUser(id: number): Promise<User | undefined>;
-  getUserByUsername(username: string): Promise<User | undefined>;
-  createUser(user: InsertUser): Promise<User>;
+  getUser(id: number)<User | undefined>;
+  getUserByUsername(username: string)<User | undefined>;
+  createUser(user)<User>;
 
   // Device operations
-  getDevices(search?: string, status?: string): Promise<Device[]>;
-  getDevice(id: number): Promise<Device | undefined>;
-  createDevice(device: InsertDevice): Promise<Device>;
-  updateDevice(id: number, device: Partial<InsertDevice>): Promise<Device | undefined>;
-  deleteDevice(id: number): Promise<void>;
+  getDevices(search?: string, status?: string)<Device[]>;
+  getDevice(id: number)<Device | undefined>;
+  createDevice(device)<Device>;
+  updateDevice(id: number, device<InsertDevice>)<Device | undefined>;
+  deleteDevice(id: number)<void>;
   
   // Stats
-  getStats(): Promise<{ total: number; online: number; offline: number; warnings: number }>;
+  getStats()<{ total: number; online: number; offline: number; warnings: number }>;
 }
 
-export class DatabaseStorage implements IStorage {
-  async getUser(id: number): Promise<User | undefined> {
+export class DatabaseStorage  {
+  async getUser(id: number)<User | undefined> {
     const [user] = await db.select().from(users).where(eq(users.id, id));
     return user;
   }
 
-  async getUserByUsername(username: string): Promise<User | undefined> {
+  async getUserByUsername(username: string)<User | undefined> {
     const [user] = await db.select().from(users).where(eq(users.username, username));
     return user;
   }
 
-  async createUser(insertUser: InsertUser): Promise<User> {
+  async createUser(insertUser)<User> {
     const [user] = await db.insert(users).values(insertUser).returning();
     return user;
   }
 
-  async getDevices(search?: string, status?: string): Promise<Device[]> {
+  async getDevices(search?: string, status?: string)<Device[]> {
     let query = db.select().from(devices);
     
     if (search) {
@@ -76,17 +76,17 @@ export class DatabaseStorage implements IStorage {
     return await db.select().from(devices);
   }
 
-  async getDevice(id: number): Promise<Device | undefined> {
+  async getDevice(id: number)<Device | undefined> {
     const [device] = await db.select().from(devices).where(eq(devices.id, id));
     return device;
   }
 
-  async createDevice(insertDevice: InsertDevice): Promise<Device> {
+  async createDevice(insertDevice)<Device> {
     const [device] = await db.insert(devices).values(insertDevice).returning();
     return device;
   }
 
-  async updateDevice(id: number, updateDevice: Partial<InsertDevice>): Promise<Device | undefined> {
+  async updateDevice(id: number, updateDevice<InsertDevice>)<Device | undefined> {
     const [device] = await db
       .update(devices)
       .set(updateDevice)
@@ -95,11 +95,11 @@ export class DatabaseStorage implements IStorage {
     return device;
   }
 
-  async deleteDevice(id: number): Promise<void> {
+  async deleteDevice(id: number)<void> {
     await db.delete(devices).where(eq(devices.id, id));
   }
 
-  async getStats(): Promise<{ total: number; online: number; offline: number; warnings: number }> {
+  async getStats()<{ total: number; online: number; offline: number; warnings: number }> {
     const allDevices = await db.select().from(devices);
     const total = allDevices.length;
     const online = allDevices.filter(d => d.status === 'online').length;
