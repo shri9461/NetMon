@@ -1,34 +1,17 @@
-import { Card, CardContent } from "@/components/ui/card";
-import { LucideIcon } from "lucide-react";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { cn } from "@/lib/utils";
 
-
-export function StatCard({ 
-  title, 
-  value, 
-  icon, 
-  trend, 
-  trendUp, 
-  className,
-  iconColor = "text-primary",
-  iconBg = "bg-primary/10"
-}) {
+export function StatCard({ title, value, icon, iconColor, iconBg, className }) {
   return (
-    <Card className={`border-none shadow-sm hover:shadow-md transition-shadow duration-200 ${className}`}>
-      <CardContent className="p-6">
-        <div className="flex items-center justify-between">
-          <div>
-            <p className="text-sm font-medium text-muted-foreground">{title}</p>
-            <h3 className="text-2xl font-bold mt-2">{value}</h3>
-            {trend && (
-              <p className={`text-xs font-medium mt-1 ${trendUp ? "text-green-600" : "text-red-600"}`}>
-                {trend}
-              </p>
-            )}
-          </div>
-          <div className={`p-3 rounded-xl ${iconBg}`}>
-            <Icon className={`h-6 w-6 ${iconColor}`} />
-          </div>
+    <Card className={cn("border-none shadow-sm hover:shadow-md transition-shadow", className)}>
+      <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+        <CardTitle className="text-sm font-medium text-muted-foreground">{title}</CardTitle>
+        <div className={cn("p-2 rounded-lg", iconBg)}>
+          <Icon className={cn("h-4 w-4", iconColor)} />
         </div>
+      </CardHeader>
+      
+        <div className="text-2xl font-bold text-gray-900 dark:text-white">{value}</div>
       </CardContent>
     </Card>
   );

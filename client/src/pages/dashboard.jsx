@@ -46,8 +46,7 @@ export default function Dashboard() {
   };
 
   return (
-    <LayoutShell>
-      {/* Page Header */}
+    
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold tracking-tight text-gray-900 dark:text-white">Dashboard Overview</h1>
@@ -76,8 +75,7 @@ export default function Dashboard() {
         </div>
       </div>
 
-      {/* Stats Cards */}
-      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4 mt-8">
         <StatCard
           title="Total Devices"
           value={stats?.total || 0}
@@ -108,9 +106,7 @@ export default function Dashboard() {
         />
       </div>
 
-      {/* Main Content Card */}
-      <div className="bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-gray-200 dark:border-gray-800 overflow-hidden">
-        {/* Table Toolbar */}
+      <div className="bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-gray-200 dark:border-gray-800 overflow-hidden mt-8">
         <div className="p-6 border-b border-gray-100 dark:border-gray-800 flex flex-col sm:flex-row items-center justify-between gap-4">
           <h3 className="text-lg font-semibold text-gray-900 dark:text-white">Active Devices</h3>
           <div className="relative w-full sm:w-64">
@@ -124,35 +120,34 @@ export default function Dashboard() {
           </div>
         </div>
 
-        {/* Data Table */}
         <div className="overflow-x-auto">
-          <Table>
+          
             <TableHeader className="bg-gray-50/50 dark:bg-slate-950/50">
-              <TableRow>
+              
                 <TableHead className="w-[200px]">Device Name</TableHead>
-                <TableHead>IP Address</TableHead>
-                <TableHead>Type</TableHead>
-                <TableHead>Status</TableHead>
-                <TableHead>Response Time</TableHead>
-                <TableHead>Last Seen</TableHead>
+                IP Address</TableHead>
+                Type</TableHead>
+                Status</TableHead>
+                Response Time</TableHead>
+                Last Seen</TableHead>
                 <TableHead className="text-right">Actions</TableHead>
               </TableRow>
             </TableHeader>
-            <TableBody>
+            
               {devicesLoading ? (
                 Array.from({ length: 5 }).map((_, i) => (
                   <TableRow key={i}>
-                    <TableCell><Skeleton className="h-4 w-32" /></TableCell>
-                    <TableCell><Skeleton className="h-4 w-24" /></TableCell>
-                    <TableCell><Skeleton className="h-4 w-16" /></TableCell>
-                    <TableCell><Skeleton className="h-6 w-16 rounded-full" /></TableCell>
-                    <TableCell><Skeleton className="h-4 w-12" /></TableCell>
-                    <TableCell><Skeleton className="h-4 w-24" /></TableCell>
+                    <Skeleton className="h-4 w-32" /></TableCell>
+                    <Skeleton className="h-4 w-24" /></TableCell>
+                    <Skeleton className="h-4 w-16" /></TableCell>
+                    <Skeleton className="h-6 w-16 rounded-full" /></TableCell>
+                    <Skeleton className="h-4 w-12" /></TableCell>
+                    <Skeleton className="h-4 w-24" /></TableCell>
                     <TableCell className="text-right"><Skeleton className="h-8 w-8 rounded-full ml-auto" /></TableCell>
                   </TableRow>
                 ))
               ) : devices?.length === 0 ? (
-                <TableRow>
+                
                   <TableCell colSpan={7} className="h-32 text-center text-muted-foreground">
                     No devices found. Try adding one or scanning the network.
                   </TableCell>
@@ -169,15 +164,15 @@ export default function Dashboard() {
                       </div>
                     </TableCell>
                     <TableCell className="font-mono text-xs">{device.ip}</TableCell>
-                    <TableCell>{device.type}</TableCell>
-                    <TableCell>
+                    {device.type}</TableCell>
+                    
                       <Badge 
                         variant="secondary" 
                         className={`
                           capitalize font-medium border
-                          ${device.status === 'online' ? 'status-online' : ''}
-                          ${device.status === 'offline' ? 'status-offline' : ''}
-                          ${device.status === 'warning' ? 'status-warning' : ''}
+                          ${device.status === 'online' ? 'bg-green-100 text-green-700 border-green-200' : ''}
+                          ${device.status === 'offline' ? 'bg-red-100 text-red-700 border-red-200' : ''}
+                          ${device.status === 'warning' ? 'bg-yellow-100 text-yellow-700 border-yellow-200' : ''}
                         `}
                       >
                         {device.status}
@@ -190,8 +185,8 @@ export default function Dashboard() {
                       {device.lastSeen && format(new Date(device.lastSeen), 'MMM d, HH:mm')}
                     </TableCell>
                     <TableCell className="text-right">
-                      <DropdownMenu>
-                        <DropdownMenuTrigger asChild>
+                      
+                        
                           <Button variant="ghost" size="icon" className="h-8 w-8">
                             <MoreVertical className="h-4 w-4" />
                           </Button>

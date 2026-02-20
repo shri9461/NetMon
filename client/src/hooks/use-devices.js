@@ -1,10 +1,9 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { api, buildUrl, type InsertDevice } from "@shared/routes";
+import { api, buildUrl } from "@shared/routes";
 import { useToast } from "@/hooks/use-toast";
-import { getQueryFn, apiRequest } from "@/lib/queryClient";
+import { apiRequest } from "@/lib/queryClient";
 
-export function useDevices(search?: string, status?: 'online' | 'offline' | 'warning') {
-  // Construct query params
+export function useDevices(search, status) {
   const params = new URLSearchParams();
   if (search) params.append("search", search);
   if (status) params.append("status", status);
@@ -17,13 +16,13 @@ export function useDevices(search?: string, status?: 'online' | 'offline' | 'war
     queryFn: async () => {
       const res = await fetch(url);
       if (!res.ok) throw new Error("Failed to fetch devices");
-      return api.devices.list.responses[200].parse(await res.json());
+      return await res.json();
     },
-    refetchInterval: 30000, // Poll every 30s
+    refetchInterval: 30000,
   });
 }
 
-export function useDevice(id: number) {
+export function useDevice(id) {
   return useQuery({
     queryKey: [api.devices.get.path, id],
     queryFn: async () => {
@@ -31,7 +30,7 @@ export function useDevice(id: number) {
       const res = await fetch(url);
       if (res.status === 404) return null;
       if (!res.ok) throw new Error("Failed to fetch device");
-      return api.devices.get.responses[200].parse(await res.json());
+      return await res.json();
     },
   });
 }
@@ -41,17 +40,16 @@ export function useCreateDevice() {
   const { toast } = useToast();
 
   return useMutation({
-    mutationFn: async (data: InsertDevice) => {
-      const validated = api.devices.create.input.parse(data);
-      const res = await apiRequest(api.devices.create.method, api.devices.create.path, validated);
-      return api.devices.create.responses[201].parse(await res.json());
+    mutationFn: async (data) => {
+      const res = await apiRequest(api.devices.create.method, api.devices.create.path, data);
+      return await res.json();
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: [api.devices.list.path] });
       queryClient.invalidateQueries({ queryKey: [api.stats.get.path] });
       toast({ title: "Success", description: "Device added successfully" });
     },
-    onError: (error: Error) => {
+    onError: (error) => {
       toast({ title: "Error", description: error.message, variant: "destructive" });
     },
   });
@@ -62,18 +60,17 @@ export function useUpdateDevice() {
   const { toast } = useToast();
 
   return useMutation({
-    mutationFn: async ({ id, ...updates }: { id: number } & Partial<InsertDevice>) => {
-      const validated = api.devices.update.input.parse(updates);
+    mutationFn: async ({ id, ...updates }) => {
       const url = buildUrl(api.devices.update.path, { id });
-      const res = await apiRequest(api.devices.update.method, url, validated);
-      return api.devices.update.responses[200].parse(await res.json());
+      const res = await apiRequest(api.devices.update.method, url, updates);
+      return await res.json();
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: [api.devices.list.path] });
       queryClient.invalidateQueries({ queryKey: [api.stats.get.path] });
       toast({ title: "Success", description: "Device updated successfully" });
     },
-    onError: (error: Error) => {
+    onError: (error) => {
       toast({ title: "Error", description: error.message, variant: "destructive" });
     },
   });
@@ -84,7 +81,7 @@ export function useDeleteDevice() {
   const { toast } = useToast();
 
   return useMutation({
-    mutationFn: async (id: number) => {
+    mutationFn: async (id) => {
       const url = buildUrl(api.devices.delete.path, { id });
       await apiRequest(api.devices.delete.method, url);
     },
@@ -93,7 +90,7 @@ export function useDeleteDevice() {
       queryClient.invalidateQueries({ queryKey: [api.stats.get.path] });
       toast({ title: "Success", description: "Device deleted successfully" });
     },
-    onError: (error: Error) => {
+    onError: (error) => {
       toast({ title: "Error", description: error.message, variant: "destructive" });
     },
   });
@@ -104,9 +101,9 @@ export function useScanNetwork() {
   const { toast } = useToast();
 
   return useMutation({
-    mutationFn: async (range?: string) => {
+    mutationFn: async (range) => {
       const res = await apiRequest(api.devices.scan.method, api.devices.scan.path, { range });
-      return api.devices.scan.responses[200].parse(await res.json());
+      return await res.json();
     },
     onSuccess: (data) => {
       queryClient.invalidateQueries({ queryKey: [api.devices.list.path] });
@@ -116,7 +113,7 @@ export function useScanNetwork() {
         description: `Found ${data.devicesFound} new devices in the network.` 
       });
     },
-    onError: (error: Error) => {
+    onError: (error) => {
       toast({ title: "Scan Failed", description: error.message, variant: "destructive" });
     },
   });
@@ -128,7 +125,7 @@ export function useStats() {
     queryFn: async () => {
       const res = await fetch(api.stats.get.path);
       if (!res.ok) throw new Error("Failed to fetch stats");
-      return api.stats.get.responses[200].parse(await res.json());
+      return await res.json();
     },
     refetchInterval: 30000,
   });

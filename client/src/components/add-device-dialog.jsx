@@ -59,16 +59,16 @@ export function AddDeviceDialog() {
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <DialogTrigger asChild>
+      
         <Button className="bg-primary hover:bg-primary/90 shadow-lg shadow-primary/20">
           <Plus className="h-4 w-4 mr-2" />
           Add Device
         </Button>
       </DialogTrigger>
       <DialogContent className="sm:max-w-[425px]">
-        <DialogHeader>
-          <DialogTitle>Add New Device</DialogTitle>
-          <DialogDescription>
+        
+          Add New Device</DialogTitle>
+          
             Manually add a device to your network inventory.
           </DialogDescription>
         </DialogHeader>
@@ -78,9 +78,9 @@ export function AddDeviceDialog() {
               control={form.control}
               name="name"
               render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Device Name</FormLabel>
-                  <FormControl>
+                
+                  Device Name</FormLabel>
+                  
                     <Input placeholder="Engineering Printer" {...field} />
                   </FormControl>
                   <FormMessage />
@@ -92,9 +92,9 @@ export function AddDeviceDialog() {
                 control={form.control}
                 name="ip"
                 render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>IP Address</FormLabel>
-                    <FormControl>
+                  
+                    IP Address</FormLabel>
+                    
                       <Input placeholder="192.168.1.10" className="font-mono" {...field} />
                     </FormControl>
                     <FormMessage />
@@ -105,9 +105,9 @@ export function AddDeviceDialog() {
                 control={form.control}
                 name="mac"
                 render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>MAC Address</FormLabel>
-                    <FormControl>
+                  
+                    MAC Address</FormLabel>
+                    
                       <Input placeholder="00:1A:2B:3C:4D:5E" className="font-mono" {...field} value={field.value || ''} />
                     </FormControl>
                     <FormMessage />
@@ -120,15 +120,15 @@ export function AddDeviceDialog() {
                 control={form.control}
                 name="type"
                 render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Type</FormLabel>
+                  
+                    Type</FormLabel>
                     <Select onValueChange={field.onChange} defaultValue={field.value || "Generic"}>
-                      <FormControl>
-                        <SelectTrigger>
+                      
+                        
                           <SelectValue placeholder="Select type" />
                         </SelectTrigger>
                       </FormControl>
-                      <SelectContent>
+                      
                         <SelectItem value="Generic">Generic</SelectItem>
                         <SelectItem value="Server">Server</SelectItem>
                         <SelectItem value="Router">Router</SelectItem>
@@ -145,15 +145,15 @@ export function AddDeviceDialog() {
                 control={form.control}
                 name="status"
                 render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Initial Status</FormLabel>
+                  
+                    Initial Status</FormLabel>
                     <Select onValueChange={field.onChange} defaultValue={field.value || "offline"}>
-                      <FormControl>
-                        <SelectTrigger>
+                      
+                        
                           <SelectValue placeholder="Select status" />
                         </SelectTrigger>
                       </FormControl>
-                      <SelectContent>
+                      
                         <SelectItem value="online">Online</SelectItem>
                         <SelectItem value="offline">Offline</SelectItem>
                         <SelectItem value="warning">Warning</SelectItem>

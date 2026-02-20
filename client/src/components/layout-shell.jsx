@@ -28,10 +28,10 @@ export function LayoutShell({ children }) {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   const navigation = [
-    { name: "Dashboard", href: "/", icon },
-    { name: "Devices", href: "/devices", icon },
-    { name: "Analytics", href: "/analytics", icon },
-    { name: "Settings", href: "/settings", icon },
+    { name: "Dashboard", href: "/", icon},
+    { name: "Devices", href: "/devices", icon},
+    { name: "Analytics", href: "/analytics", icon},
+    { name: "Settings", href: "/settings", icon},
   ];
 
   const handleLogout = () => {
@@ -92,14 +92,15 @@ export function LayoutShell({ children }) {
                   <p className="text-xs text-gray-500 truncate">Administrator</p>
                 </div>
               </div>
-              <DropdownMenu>
-                <DropdownMenuTrigger asChild>
+              
+              
+                
                   <Button variant="ghost" size="icon" className="h-8 w-8 ml-2">
                     <Settings className="h-4 w-4" />
                   </Button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end" className="w-56">
-                  <DropdownMenuLabel>My Account</DropdownMenuLabel>
+                  My Account</DropdownMenuLabel>
                   <DropdownMenuSeparator />
                   <DropdownMenuItem onClick={handleLogout} className="text-red-600 cursor-pointer">
                     <LogOut className="mr-2 h-4 w-4" />
@@ -131,7 +132,9 @@ export function LayoutShell({ children }) {
             <span className="ml-2 text-xl font-bold text-gray-900 dark:text-white">NetMoN</span>
           </div>
           <Avatar className="h-8 w-8">
-            <AvatarFallback>{user?.username.slice(0, 2).toUpperCase()}</AvatarFallback>
+            
+              {user?.username.slice(0, 2).toUpperCase()}
+            </AvatarFallback>
           </Avatar>
         </header>
 

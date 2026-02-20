@@ -47,7 +47,7 @@ export async function setupVite(server, app) {
     fs.promises.readFile(clientTemplate, "utf-8")
       .then(async (template) => {
         template = template.replace(
-          `src="/src/main.tsx"`,
+          /src="\/src\/main\.(tsx|jsx)"/,
           `src="/src/main.jsx?v=${nanoid()}"`,
         );
         const page = await vite.transformIndexHtml(url, template);
