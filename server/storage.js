@@ -1,5 +1,5 @@
 
-import { users, devices } from "./schema.js";
+import { users, devices } from "../shared/schema.js";
 import { db } from "./db.js";
 import { eq, ilike, or } from "drizzle-orm";
 

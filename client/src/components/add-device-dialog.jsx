@@ -35,7 +35,7 @@ export function AddDeviceDialog() {
   const [open, setOpen] = useState(false);
   const createDevice = useCreateDevice();
 
-  const form = useForm<InsertDevice>({
+  const form = useForm({
     resolver: zodResolver(insertDeviceSchema),
     defaultValues: {
       name: "",

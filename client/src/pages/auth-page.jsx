@@ -35,12 +35,12 @@ export default function AuthPage() {
     }
   }, [user, setLocation]);
 
-  const loginForm = useForm<InsertUser>({
+  const loginForm = useForm({
     resolver: zodResolver(insertUserSchema),
     defaultValues: { username: "", password: "" },
   });
 
-  const registerForm = useForm<InsertUser>({
+  const registerForm = useForm({
     resolver: zodResolver(insertUserSchema),
     defaultValues: { username: "", password: "" },
   });
