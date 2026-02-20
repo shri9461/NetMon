@@ -1,24 +1,35 @@
-import { createContext, ReactNode, useContext } from "react";
+import { createContext, useContext } from "react";
 import { useQuery, useMutation } from "@tanstack/react-query";
-import { insertUserSchema, ,  } from "@shared/schema";
-import { api } from "@shared/routes";
-import { getQueryFn, apiRequest, queryClient } from "../lib/queryClient";
+import { insertUserSchema } from "@shared/schema";
+import { apiRequest, queryClient } from "../lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 
- = {
-  user | null;
-  isLoading: boolean;
-  error | null;
-  loginMutation<typeof useLoginMutation>;
-  logoutMutation<typeof useLogoutMutation>;
-  registerMutation<typeof useRegisterMutation>;
-};
+const AuthContext = createContext(null);
 
-const AuthContext = createContext<AuthContextType | null>(null);
-
-function useLoginMutation() {
+export function AuthProvider({ children }) {
   const { toast } = useToast();
-  return useMutation({
+
+  const {
+    data: user,
+    error,
+    isLoading,
+  } = useQuery({
+    queryKey: ["/api/user"],
+    queryFn: async () => {
+      try {
+        const res = await fetch("/api/user");
+        if (res.status === 401) return null;
+        if (!res.ok) throw new Error("Failed to fetch user");
+        return await res.json();
+      } catch (err) {
+        return null;
+      }
+    },
+    retry: false,
+    staleTime,
+  });
+
+  const loginMutation = useMutation({
     mutationFn: async (credentials) => {
       const res = await apiRequest("POST", "/api/login", credentials);
       return await res.json();
@@ -38,11 +49,8 @@ function useLoginMutation() {
       });
     },
   });
-}
 
-function useRegisterMutation() {
-  const { toast } = useToast();
-  return useMutation({
+  const registerMutation = useMutation({
     mutationFn: async (credentials) => {
       const res = await apiRequest("POST", "/api/register", credentials);
       return await res.json();
@@ -62,11 +70,8 @@ function useRegisterMutation() {
       });
     },
   });
-}
 
-function useLogoutMutation() {
-  const { toast } = useToast();
-  return useMutation({
+  const logoutMutation = useMutation({
     mutationFn: async () => {
       await apiRequest("POST", "/api/logout");
     },
@@ -85,21 +90,6 @@ function useLogoutMutation() {
       });
     },
   });
-}
-
-export function AuthProvider({ children }: { children }) {
-  const {
-    data: user,
-    error,
-    isLoading,
-  } = useQuery<User | null, Error>({
-    queryKey: ["/api/user"],
-    queryFn: getQueryFn({ on401: "returnNull" }),
-  });
-
-  const loginMutation = useLoginMutation();
-  const registerMutation = useRegisterMutation();
-  const logoutMutation = useLogoutMutation();
 
   return (
     <AuthContext.Provider

@@ -3,7 +3,7 @@ import { useLocation } from "wouter";
 import { useAuth } from "@/hooks/use-auth";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { insertUserSchema,  } from "@shared/schema";
+import { insertUserSchema } from "@shared/schema";
 import { 
   Card, 
   CardContent, 
