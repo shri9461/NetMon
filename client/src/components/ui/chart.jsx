@@ -1,6 +1,7 @@
+import * as React from "react";
 
 
-import *"react"
+import * as React from "react"
 import *"recharts"
 
 import { cn } from "@/lib/utils"
@@ -8,7 +9,7 @@ import { cn } from "@/lib/utils"
 // Format: { THEME_NAME_SELECTOR }
 const THEMES = { light: "", dark: ".dark" } 
 
-export type ChartConfig = {
+export  = {
   [k in string]: {
     label?.
     icon?.ComponentType

@@ -1,4 +1,5 @@
-import *"react"
+import * as React from "react";
+import * as React from "react"
 import *"@radix-ui/react-switch"
 
 import { cn } from "@/lib/utils"

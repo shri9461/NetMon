@@ -1,5 +1,6 @@
-import *"react"
-import { type DialogProps } from "@radix-ui/react-dialog"
+import * as React from "react";
+import * as React from "react"
+import {  } from "@radix-ui/react-dialog"
 import { Command} from "cmdk"
 import { Search } from "lucide-react"
 

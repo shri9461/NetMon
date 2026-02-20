@@ -1,3 +1,4 @@
+import * as React from "react";
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { AlertTriangle } from "lucide-react";

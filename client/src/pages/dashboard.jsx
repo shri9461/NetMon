@@ -1,3 +1,5 @@
+import * as React from "react";
+import * as React from "react";
 import { useState } from "react";
 import { useDevices, useStats, useDeleteDevice, useScanNetwork } from "@/hooks/use-devices";
 import { LayoutShell } from "@/components/layout-shell";
@@ -47,7 +49,7 @@ export default function Dashboard() {
 
   return (
     
-      <>
+      <div className="space-y-8">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
             <h1 className="text-2xl font-bold tracking-tight text-gray-900 dark:text-white">Dashboard Overview</h1>
@@ -76,7 +78,7 @@ export default function Dashboard() {
           </div>
         </div>
 
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4 mt-8">
+        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
           <StatCard
             title="Total Devices"
             value={stats?.total || 0}
@@ -107,7 +109,7 @@ export default function Dashboard() {
           />
         </div>
 
-        <div className="bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-gray-200 dark:border-gray-800 overflow-hidden mt-8">
+        <div className="bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-gray-200 dark:border-gray-800 overflow-hidden">
           <div className="p-6 border-b border-gray-100 dark:border-gray-800 flex flex-col sm:flex-row items-center justify-between gap-4">
             <h3 className="text-lg font-semibold text-gray-900 dark:text-white">Active Devices</h3>
             <div className="relative w-full sm:w-64">
@@ -210,7 +212,7 @@ export default function Dashboard() {
             </Table>
           </div>
         </div>
-      </>
+      </div>
     </LayoutShell>
   );
 }

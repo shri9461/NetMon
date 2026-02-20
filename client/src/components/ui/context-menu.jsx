@@ -1,4 +1,5 @@
-import *"react"
+import * as React from "react";
+import * as React from "react"
 import *"@radix-ui/react-context-menu"
 import { Check, ChevronRight, Circle } from "lucide-react"
 

@@ -1,0 +1,4 @@
+client/src/App.jsx
+client/src/components/ui/toaster.jsx
+client/src/pages/dashboard.jsx
+client/src/pages/auth-page.jsx

@@ -1,3 +1,4 @@
+import * as React from "react"
 import { useToast } from "@/hooks/use-toast"
 import {
   Toast,
@@ -12,15 +13,15 @@ export function Toaster() {
   const { toasts } = useToast()
 
   return (
-    
+    <ToastProvider>
       {toasts.map(function (toast) {
         const { id, title, description, action, ...props } = toast;
         return (
           <Toast key={id} {...props}>
             <div className="grid gap-1">
-              {title && {title}</ToastTitle>}
+              {title && <ToastTitle>{title}</ToastTitle>}
               {description && (
-                {description}</ToastDescription>
+                <ToastDescription>{description}</ToastDescription>
               )}
             </div>
             {action}

@@ -1,6 +1,6 @@
+import * as React from "react";
 import { createContext, useContext } from "react";
 import { useQuery, useMutation } from "@tanstack/react-query";
-import { insertUserSchema } from "@shared/schema";
 import { apiRequest, queryClient } from "../lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 
@@ -26,7 +26,7 @@ export function AuthProvider({ children }) {
       }
     },
     retry: false,
-    staleTime,
+    staleTime: Infinity,
   });
 
   const loginMutation = useMutation({

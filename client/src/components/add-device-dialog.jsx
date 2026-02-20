@@ -1,7 +1,7 @@
-import { useState } from "react";
+import * as React from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { insertDeviceSchema,  } from "@shared/schema";
+import { insertDeviceSchema } from "@shared/schema";
 import { useCreateDevice } from "@/hooks/use-devices";
 import { 
   Dialog, 
@@ -32,7 +32,7 @@ import { Button } from "@/components/ui/button";
 import { Plus, Loader2 } from "lucide-react";
 
 export function AddDeviceDialog() {
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = React.useState(false);
   const createDevice = useCreateDevice();
 
   const form = useForm({
@@ -40,11 +40,7 @@ export function AddDeviceDialog() {
     defaultValues: {
       name: "",
       ip: "",
-      mac: "",
       type: "Generic",
-      status: "online",
-      responseTime: 0,
-      uptime: "0s"
     },
   });
 
@@ -59,16 +55,16 @@ export function AddDeviceDialog() {
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      
+      <DialogTrigger asChild>
         <Button className="bg-primary hover:bg-primary/90 shadow-lg shadow-primary/20">
           <Plus className="h-4 w-4 mr-2" />
           Add Device
         </Button>
       </DialogTrigger>
       <DialogContent className="sm:max-w-[425px]">
-        
-          Add New Device</DialogTitle>
-          
+        <DialogHeader>
+          <DialogTitle>Add New Device</DialogTitle>
+          <DialogDescription>
             Manually add a device to your network inventory.
           </DialogDescription>
         </DialogHeader>
@@ -78,92 +74,53 @@ export function AddDeviceDialog() {
               control={form.control}
               name="name"
               render={({ field }) => (
-                
-                  Device Name</FormLabel>
-                  
+                <FormItem>
+                  <FormLabel>Device Name</FormLabel>
+                  <FormControl>
                     <Input placeholder="Engineering Printer" {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
               )}
             />
-            <div className="grid grid-cols-2 gap-4">
-              <FormField
-                control={form.control}
-                name="ip"
-                render={({ field }) => (
-                  
-                    IP Address</FormLabel>
-                    
-                      <Input placeholder="192.168.1.10" className="font-mono" {...field} />
+            <FormField
+              control={form.control}
+              name="ip"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>IP Address</FormLabel>
+                  <FormControl>
+                    <Input placeholder="192.168.1.10" className="font-mono" {...field} />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+            <FormField
+              control={form.control}
+              name="type"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Type</FormLabel>
+                  <Select onValueChange={field.onChange} defaultValue={field.value || "Generic"}>
+                    <FormControl>
+                      <SelectTrigger>
+                        <SelectValue placeholder="Select type" />
+                      </SelectTrigger>
                     </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-              <FormField
-                control={form.control}
-                name="mac"
-                render={({ field }) => (
-                  
-                    MAC Address</FormLabel>
-                    
-                      <Input placeholder="00:1A:2B:3C:4D:5E" className="font-mono" {...field} value={field.value || ''} />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-            </div>
-            <div className="grid grid-cols-2 gap-4">
-              <FormField
-                control={form.control}
-                name="type"
-                render={({ field }) => (
-                  
-                    Type</FormLabel>
-                    <Select onValueChange={field.onChange} defaultValue={field.value || "Generic"}>
-                      
-                        
-                          <SelectValue placeholder="Select type" />
-                        </SelectTrigger>
-                      </FormControl>
-                      
-                        <SelectItem value="Generic">Generic</SelectItem>
-                        <SelectItem value="Server">Server</SelectItem>
-                        <SelectItem value="Router">Router</SelectItem>
-                        <SelectItem value="PC">PC</SelectItem>
-                        <SelectItem value="IoT">IoT</SelectItem>
-                        <SelectItem value="Printer">Printer</SelectItem>
-                      </SelectContent>
-                    </Select>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-              <FormField
-                control={form.control}
-                name="status"
-                render={({ field }) => (
-                  
-                    Initial Status</FormLabel>
-                    <Select onValueChange={field.onChange} defaultValue={field.value || "offline"}>
-                      
-                        
-                          <SelectValue placeholder="Select status" />
-                        </SelectTrigger>
-                      </FormControl>
-                      
-                        <SelectItem value="online">Online</SelectItem>
-                        <SelectItem value="offline">Offline</SelectItem>
-                        <SelectItem value="warning">Warning</SelectItem>
-                      </SelectContent>
-                    </Select>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-            </div>
+                    <SelectContent>
+                      <SelectItem value="Generic">Generic</SelectItem>
+                      <SelectItem value="Server">Server</SelectItem>
+                      <SelectItem value="Router">Router</SelectItem>
+                      <SelectItem value="PC">PC</SelectItem>
+                      <SelectItem value="IoT">IoT</SelectItem>
+                      <SelectItem value="Printer">Printer</SelectItem>
+                    </SelectContent>
+                  </Select>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
             <DialogFooter className="pt-4">
               <Button type="button" variant="outline" onClick={() => setOpen(false)}>
                 Cancel

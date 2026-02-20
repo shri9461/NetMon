@@ -1,6 +1,7 @@
+import * as React from "react";
 
 
-import *"react"
+import * as React from "react"
 import { Drawer} from "vaul"
 
 import { cn } from "@/lib/utils"

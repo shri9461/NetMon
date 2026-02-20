@@ -1,6 +1,7 @@
+import * as React from "react";
 
 
-import *"react"
+import * as React from "react"
 import *"@radix-ui/react-progress"
 
 import { cn } from "@/lib/utils"
