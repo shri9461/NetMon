@@ -1,5 +1,4 @@
 import * as React from "react";
-import * as React from "react";
 import { useState } from "react";
 import { useDevices, useStats, useDeleteDevice, useScanNetwork } from "@/hooks/use-devices";
 import { LayoutShell } from "@/components/layout-shell";
@@ -8,19 +7,19 @@ import { AddDeviceDialog } from "@/components/add-device-dialog";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { 
-  Table, 
-  TableBody, 
-  TableCell, 
-  TableHead, 
-  TableHeader, 
-  TableRow 
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow
 } from "@/components/ui/table";
-import { 
-  DropdownMenu, 
-  DropdownMenuContent, 
-  DropdownMenuItem, 
-  DropdownMenuTrigger 
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger
 } from "@/components/ui/dropdown-menu";
 import {
   Server,
@@ -31,24 +30,30 @@ import {
   MoreVertical,
   Trash2,
   RefreshCw,
-  Zap
+  Zap,
+  Loader2
 } from "lucide-react";
 import { format } from "date-fns";
 import { Skeleton } from "@/components/ui/skeleton";
 
 export default function Dashboard() {
   const [search, setSearch] = useState("");
-  const { data: stats, isLoading: statsLoading } = useStats();
-  const { data: devices, isLoading: devicesLoading, refetch } = useDevices(search);
+  const { data: stats, refetch: refetchStats, isLoading: statsLoading } = useStats();
+  const { data: devices, isFetching: devicesFetching, refetch: refetchDevices, isLoading: devicesLoading } = useDevices(search);
   const deleteDevice = useDeleteDevice();
   const scanNetwork = useScanNetwork();
+
+  const handleRefresh = () => {
+    refetchDevices();
+    refetchStats();
+  };
 
   const handleScan = () => {
     scanNetwork.mutate();
   };
 
   return (
-    
+    <LayoutShell>
       <div className="space-y-8">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
@@ -56,17 +61,20 @@ export default function Dashboard() {
             <p className="text-muted-foreground mt-1">Real-time network status and device monitoring.</p>
           </div>
           <div className="flex items-center gap-2">
-            <Button 
-              variant="outline" 
-              onClick={() => refetch()} 
+            {(devicesFetching || statsLoading) && (
+              <Loader2 className="h-4 w-4 animate-spin text-muted-foreground" />
+            )}
+            <Button
+              variant="outline"
+              onClick={handleRefresh}
               className="hidden sm:flex"
-              disabled={devicesLoading}
+              disabled={devicesFetching}
             >
-              <RefreshCw className={`mr-2 h-4 w-4 ${devicesLoading ? "animate-spin" : ""}`} />
+              <RefreshCw className={`mr-2 h-4 w-4 ${devicesFetching ? "animate-spin" : ""}`} />
               Refresh
             </Button>
-            <Button 
-              variant="outline" 
+            <Button
+              variant="outline"
               className="border-primary/20 text-primary hover:bg-primary/10"
               onClick={handleScan}
               disabled={scanNetwork.isPending}
@@ -114,8 +122,8 @@ export default function Dashboard() {
             <h3 className="text-lg font-semibold text-gray-900 dark:text-white">Active Devices</h3>
             <div className="relative w-full sm:w-64">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-              <Input 
-                placeholder="Search IP, Name..." 
+              <Input
+                placeholder="Search IP, Name..."
                 className="pl-9 bg-gray-50 border-gray-200 dark:bg-slate-950/50 dark:border-gray-700 focus:bg-white transition-colors"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
@@ -124,33 +132,33 @@ export default function Dashboard() {
           </div>
 
           <div className="overflow-x-auto">
-            
+            <Table>
               <TableHeader className="bg-gray-50/50 dark:bg-slate-950/50">
-                
+                <TableRow>
                   <TableHead className="w-[200px]">Device Name</TableHead>
-                  IP Address</TableHead>
-                  Type</TableHead>
-                  Status</TableHead>
-                  Response Time</TableHead>
-                  Last Seen</TableHead>
+                  <TableHead>IP Address</TableHead>
+                  <TableHead>Type</TableHead>
+                  <TableHead>Status</TableHead>
+                  <TableHead>Response Time</TableHead>
+                  <TableHead>Last Seen</TableHead>
                   <TableHead className="text-right">Actions</TableHead>
                 </TableRow>
               </TableHeader>
-              
+              <TableBody>
                 {devicesLoading ? (
                   Array.from({ length: 5 }).map((_, i) => (
                     <TableRow key={i}>
-                      <Skeleton className="h-4 w-32" /></TableCell>
-                      <Skeleton className="h-4 w-24" /></TableCell>
-                      <Skeleton className="h-4 w-16" /></TableCell>
-                      <Skeleton className="h-6 w-16 rounded-full" /></TableCell>
-                      <Skeleton className="h-4 w-12" /></TableCell>
-                      <Skeleton className="h-4 w-24" /></TableCell>
+                      <TableCell><Skeleton className="h-4 w-32" /></TableCell>
+                      <TableCell><Skeleton className="h-4 w-24" /></TableCell>
+                      <TableCell><Skeleton className="h-4 w-16" /></TableCell>
+                      <TableCell><Skeleton className="h-6 w-16 rounded-full" /></TableCell>
+                      <TableCell><Skeleton className="h-4 w-12" /></TableCell>
+                      <TableCell><Skeleton className="h-4 w-24" /></TableCell>
                       <TableCell className="text-right"><Skeleton className="h-8 w-8 rounded-full ml-auto" /></TableCell>
                     </TableRow>
                   ))
                 ) : devices?.length === 0 ? (
-                  
+                  <TableRow>
                     <TableCell colSpan={7} className="h-32 text-center text-muted-foreground">
                       No devices found. Try adding one or scanning the network.
                     </TableCell>
@@ -167,10 +175,10 @@ export default function Dashboard() {
                         </div>
                       </TableCell>
                       <TableCell className="font-mono text-xs">{device.ip}</TableCell>
-                      {device.type}</TableCell>
-                      
-                        <Badge 
-                          variant="secondary" 
+                      <TableCell>{device.type}</TableCell>
+                      <TableCell>
+                        <Badge
+                          variant="secondary"
                           className={`
                             capitalize font-medium border
                             ${device.status === 'online' ? 'bg-green-100 text-green-700 border-green-200' : ''}
@@ -188,14 +196,14 @@ export default function Dashboard() {
                         {device.lastSeen && format(new Date(device.lastSeen), 'MMM d, HH:mm')}
                       </TableCell>
                       <TableCell className="text-right">
-                        
-                          
+                        <DropdownMenu>
+                          <DropdownMenuTrigger asChild>
                             <Button variant="ghost" size="icon" className="h-8 w-8">
                               <MoreVertical className="h-4 w-4" />
                             </Button>
                           </DropdownMenuTrigger>
                           <DropdownMenuContent align="end">
-                            <DropdownMenuItem 
+                            <DropdownMenuItem
                               onClick={() => deleteDevice.mutate(device.id)}
                               className="text-red-600 focus:text-red-600 cursor-pointer"
                             >

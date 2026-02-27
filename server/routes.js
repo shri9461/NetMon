@@ -1,5 +1,6 @@
 
 import { storage } from "./storage.js";
+import { scanNetwork, getLocalSubnetRange } from "./scanner.js";
 import { api } from "../shared/routes.js";
 import { z } from "zod";
 import { insertUserSchema, insertDeviceSchema } from "../shared/schema.js";
@@ -45,14 +46,14 @@ export async function registerRoutes(httpServer, app) {
     try {
       const { username, password } = insertUserSchema.parse(req.body);
       const existingUser = await storage.getUserByUsername(username);
-      
+
       if (existingUser) {
         return res.status(409).json({ message: "Username already exists" });
       }
 
       const hashedPassword = await hashPassword(password);
       const user = await storage.createUser({ username, password: hashedPassword });
-      
+
       req.session.userId = user.id;
       res.status(201).json(user);
     } catch (err) {
@@ -142,23 +143,25 @@ export async function registerRoutes(httpServer, app) {
   });
 
   app.post(api.devices.scan.path, requireAuth, async (req, res) => {
-    const mockDevices = [
-      { name: "Router Gateway", ip: "192.168.1.1", mac: "00:11:22:33:44:55", type: "Router", status: "online", responseTime: 2, uptime: "30d" },
-      { name: "Office Printer", ip: "192.168.1.105", mac: "AA:BB:CC:DD:EE:FF", type: "Printer", status: "online", responseTime: 15, uptime: "2d" },
-      { name: "Unknown Device", ip: "192.168.1.112", mac: "12:34:56:78:90:AB", type: "Generic", status: "offline", responseTime: 0, uptime: "0d" },
-      { name: "Backup Server", ip: "192.168.1.200", mac: "DE:AD:BE:EF:CA:FE", type: "Server", status: "warning", responseTime: 500, uptime: "150d" },
-    ];
+    try {
+      console.log("[express] Starting network scan...");
+      const range = getLocalSubnetRange();
+      const discoveredDevices = await scanNetwork(range);
 
-    let count = 0;
-    for (const d of mockDevices) {
-      const existing = await storage.getDevices(d.ip);
-      if (existing.length === 0) {
-        await storage.createDevice(d);
-        count++;
+      let count = 0;
+      for (const d of discoveredDevices) {
+        const existing = await storage.getDevices(d.ip);
+        if (existing.length === 0) {
+          await storage.createDevice(d);
+          count++;
+        }
       }
-    }
 
-    res.json({ message: "Scan completed", devicesFound: count });
+      res.json({ message: "Scan completed", devicesFound: count });
+    } catch (error) {
+      console.error(`[express] Scan failed: ${error.message}`);
+      res.status(500).json({ message: "Internal server error during scan", error: error.message });
+    }
   });
 
   app.get(api.stats.get.path, requireAuth, async (req, res) => {
@@ -174,7 +177,19 @@ export async function registerRoutes(httpServer, app) {
 async function seedDatabase() {
   const devicesList = await storage.getDevices();
   if (devicesList.length === 0) {
-    console.log("Seeding database with initial devices...");
+    console.log("Seeding database with initial devices and admin user...");
+
+    // Seed admin user
+    const existingAdmin = await storage.getUserByUsername("admin");
+    if (!existingAdmin) {
+      const hashedPassword = await hashPassword("password123");
+      await storage.createUser({
+        username: "admin",
+        password: hashedPassword
+      });
+      console.log("[seed] Created default admin user: admin / password123");
+    }
+
     await storage.createDevice({
       name: "Main Firewall",
       ip: "192.168.1.1",

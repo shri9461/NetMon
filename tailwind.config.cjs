@@ -1,6 +1,6 @@
 /** @type {import('tailwindcss').Config} */
-export default {
-  darkMode: ["class"],
+module.exports = {
+  darkMode: "class",
   content: ["./client/index.html", "./client/src/**/*.{js,jsx}"],
   theme: {
     extend: {
@@ -46,5 +46,5 @@ export default {
       },
     },
   },
-  plugins: [require("tailwindcss-animate")],
+  plugins: [],
 };

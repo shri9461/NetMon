@@ -24,5 +24,5 @@ export function ProtectedRoute({ component, ...rest }) {
     );
   }
 
-  return <Route {...rest} component={Component} />;
+  return <Route {...rest} component={component} />;
 }

@@ -1,5 +1,4 @@
 import * as React from "react";
-import * as React from "react"
 import { cva } from "class-variance-authority"
 
 import { cn } from "@/lib/utils"
@@ -17,18 +16,12 @@ const badgeVariants = cva(
         destructive:
           "border-transparent bg-destructive text-destructive-foreground shadow-xs",
 
-        outline: " border [border-color:var(--badge-outline)] shadow-xs",
-      },
-    },
+        outline: " border [border-color:var(--badge-outline)] shadow-xs"}},
     defaultVariants: {
-      variant: "default",
-    },
-  },
+      variant: "default"}},
 )
 
-export interface BadgeProps
-  .HTMLAttributes,
-    VariantProps<typeof badgeVariants> {}
+
 
 function Badge({ className, variant, ...props }) {
   return (

@@ -1,26 +1,25 @@
 import * as React from "react";
-import * as React from "react";
 import { useEffect } from "react";
 import { useLocation } from "wouter";
 import { useAuth } from "@/hooks/use-auth";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { insertUserSchema } from "@shared/schema";
-import { 
-  Card, 
-  CardContent, 
-  CardDescription, 
-  CardHeader, 
-  CardTitle 
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle
 } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { 
-  Form, 
-  FormControl, 
-  FormField, 
-  FormItem, 
-  FormLabel, 
-  FormMessage 
+import {
+  Form,
+  FormControl,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -70,20 +69,20 @@ export default function AuthPage() {
 
           <TabsContent value="login">
             <Card className="border-none shadow-lg">
-              
-                Welcome back</CardTitle>
-                Enter your credentials to access the dashboard</CardDescription>
+              <CardHeader>
+                <CardTitle>Welcome back</CardTitle>
+                <CardDescription>Enter your credentials to access the dashboard</CardDescription>
               </CardHeader>
-              
+              <CardContent>
                 <Form {...loginForm}>
                   <form onSubmit={loginForm.handleSubmit(onLogin)} className="space-y-4">
                     <FormField
                       control={loginForm.control}
                       name="username"
                       render={({ field }) => (
-                        
-                          Username</FormLabel>
-                          
+                        <FormItem>
+                          <FormLabel>Username</FormLabel>
+                          <FormControl>
                             <Input placeholder="admin" {...field} />
                           </FormControl>
                           <FormMessage />
@@ -94,9 +93,9 @@ export default function AuthPage() {
                       control={loginForm.control}
                       name="password"
                       render={({ field }) => (
-                        
-                          Password</FormLabel>
-                          
+                        <FormItem>
+                          <FormLabel>Password</FormLabel>
+                          <FormControl>
                             <Input type="password" placeholder="••••••••" {...field} />
                           </FormControl>
                           <FormMessage />
@@ -115,20 +114,20 @@ export default function AuthPage() {
 
           <TabsContent value="register">
             <Card className="border-none shadow-lg">
-              
-                Create an account</CardTitle>
-                Set up a new administrator account</CardDescription>
+              <CardHeader>
+                <CardTitle>Create an account</CardTitle>
+                <CardDescription>Set up a new administrator account</CardDescription>
               </CardHeader>
-              
+              <CardContent>
                 <Form {...registerForm}>
                   <form onSubmit={registerForm.handleSubmit(onRegister)} className="space-y-4">
                     <FormField
                       control={registerForm.control}
                       name="username"
                       render={({ field }) => (
-                        
-                          Username</FormLabel>
-                          
+                        <FormItem>
+                          <FormLabel>Username</FormLabel>
+                          <FormControl>
                             <Input placeholder="jdoe" {...field} />
                           </FormControl>
                           <FormMessage />
@@ -139,9 +138,9 @@ export default function AuthPage() {
                       control={registerForm.control}
                       name="password"
                       render={({ field }) => (
-                        
-                          Password</FormLabel>
-                          
+                        <FormItem>
+                          <FormLabel>Password</FormLabel>
+                          <FormControl>
                             <Input type="password" placeholder="••••••••" {...field} />
                           </FormControl>
                           <FormMessage />

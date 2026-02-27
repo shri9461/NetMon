@@ -4,9 +4,9 @@
   "type": "module",
   "license": "MIT",
   "scripts": {
-    "dev": "NODE_ENV=development node server/index.js",
+    "dev": "node --env-file=.env -e \"process.env.NODE_ENV='development'; import('./server/index.js')\"",
     "build": "node script/build.js",
-    "start": "NODE_ENV=production node dist/index.cjs",
+    "start": "node --env-file=.env -e \"process.env.NODE_ENV='production'; import('./dist/index.cjs')\"",
     "check": "node --version",
     "db:push": "drizzle-kit push"
   },
@@ -76,11 +76,7 @@
     "zod-validation-error": "^3.4.0"
   },
   "devDependencies": {
-    "@replit/vite-plugin-cartographer": "^0.4.4",
-    "@replit/vite-plugin-dev-banner": "^0.1.1",
-    "@replit/vite-plugin-runtime-error-modal": "^0.0.3",
     "@tailwindcss/typography": "^0.5.15",
-    "@tailwindcss/vite": "^4.1.18",
     "@types/connect-pg-simple": "^7.0.3",
     "@types/express": "^5.0.0",
     "@types/express-session": "^1.18.2",
